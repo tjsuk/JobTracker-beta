@@ -1,0 +1,44 @@
+JobTracker v1.0 beta 1 – Beta Test Licence
+
+Copyright © 2026 Trevor Smith. All rights reserved.
+
+This is a test version ("beta") of JobTracker, shared so that people can try it and give feedback
+before the full release. By installing or using it you agree to the terms below.
+
+1. What you may do
+   You may install and use this beta on your own computers, for your own job search and to test it,
+   free of charge, until the full release of JobTracker v1.0 or until Trevor Smith asks testers to
+   stop, whichever comes first.
+
+2. What you may not do
+   Without written permission from Trevor Smith, you may not:
+   - share, sell, publish or host copies of JobTracker or its downloads (point people to the
+     official download page instead);
+   - use it to provide a service to other people or organisations;
+   - remove or change the author, copyright or licence notices.
+   Reading the source code to understand or check how JobTracker works is fine.
+
+3. It is a beta
+   JobTracker is provided "as is", without warranty of any kind, express or implied, including
+   fitness for a particular purpose. It may contain errors, change without notice, or lose data.
+   Keep your own copies of your CVs and documents and back up your database. To the extent the law
+   allows, Trevor Smith is not liable for any loss or damage arising from its use.
+
+4. Your data
+   JobTracker runs on your own computer and keeps your data in the database you choose. Nothing is
+   sent to Trevor Smith. Data goes to a third party only when you use a feature that needs one (for
+   example a job site you import from, or an online AI you choose to set up), under that service's
+   own terms.
+
+5. Feedback
+   Feedback, bug reports and ideas are welcome. By sending them you agree they may be used to
+   improve JobTracker, without any obligation to you.
+
+6. Other people's software
+   JobTracker includes and uses software by others, such as .NET, Entity Framework Core, Bootstrap,
+   the database drivers, PdfPig, HtmlAgilityPack and the bundled fonts (Atkinson Hyperlegible and
+   OpenDyslexic, under the SIL Open Font License). Each remains under its own licence, which this
+   licence does not change. Ollama, which JobTracker can download for the optional Local AI, is
+   separate software under its own licence.
+
+Contact: Trevor Smith – https://github.com/tjsuk · https://www.linkedin.com/in/trevorsmithuk
