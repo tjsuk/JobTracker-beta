@@ -13,6 +13,9 @@ database.
 **[⬇ Download JobTracker](https://github.com/tjsuk/JobTracker-beta/releases)** – choose the newest
 release, then the file for your computer from its **Assets** list.
 
+**[📖 Read the user guide](https://github.com/tjsuk/JobTracker-beta/wiki)** – step-by-step help with installing, importing jobs, CVs, the AI
+assistant, accounts, backups and troubleshooting.
+
 ---
 
 ## Contents
@@ -23,6 +26,7 @@ release, then the file for your computer from its **Assets** list.
 - [Your data](#your-data)
 - [Updating and removing](#updating-and-removing)
 - [Good to know](#good-to-know)
+- [User guide (wiki)](#user-guide-wiki)
 - [Feedback](#feedback)
 - [Licence](#licence)
 - [Author](#author)
@@ -69,7 +73,7 @@ page and the licence, not JobTracker.
 ## Starting JobTracker
 
 The downloads include everything JobTracker needs, so there's nothing to install. JobTracker opens
-in your web browser at <http://localhost:5080> (or the next free port, if another program is using
+in your web browser at [http://localhost:5080](http://localhost:5080) (or the next free port, if another program is using
 5080).
 
 The first time, it asks two things:
@@ -83,7 +87,8 @@ The first time, it asks two things:
 
 1. Right-click the downloaded `.zip` → **Extract All…**, and choose a folder you'll keep, for
    example `Documents\JobTracker`.
-2. Open that folder and double-click **Start JobTracker**.
+2. Open that folder, then the `JobTracker-1.0.0-beta.1-win-x64` folder inside it, and double-click
+   **Start JobTracker**.
 3. Windows may say **"Windows protected your PC"**, because this beta isn't signed yet. Click
    **More info** → **Run anyway**. It only asks once.
 4. A small JobTracker window opens (minimised) and your browser opens JobTracker. **Closing that
@@ -110,9 +115,12 @@ The first time, it asks two things:
 
 ### Linux
 
+It unpacks into a folder called `JobTracker-1.0.0-beta.1-linux-x64`. From the folder you downloaded
+it to (usually `~/Downloads`):
+
 ```bash
-mkdir -p ~/JobTracker && tar -xzf JobTracker-1.0.0-beta.1-linux-x64.tar.gz -C ~/JobTracker
-~/JobTracker/start-jobtracker.sh
+tar -xzf JobTracker-1.0.0-beta.1-linux-x64.tar.gz -C ~
+~/JobTracker-1.0.0-beta.1-linux-x64/start-jobtracker.sh
 ```
 
 Press Ctrl+C in the terminal to stop it.
@@ -163,7 +171,23 @@ Press Ctrl+C in the terminal to stop it.
   (on the Import page) to import the job you're looking at. It works on **Indeed** too.
 - **Other computers.** JobTracker only answers on the computer it runs on. If you open it up to your
   network, it insists on HTTPS so passwords aren't sent unencrypted.
+- **More help:** see the [user guide](https://github.com/tjsuk/JobTracker-beta/wiki), especially
+  [Troubleshooting](https://github.com/tjsuk/JobTracker-beta/wiki/Troubleshooting) and the [FAQ](https://github.com/tjsuk/JobTracker-beta/wiki/FAQ).
 - The ready-to-run downloads don't add Start-menu or Dock shortcuts, and don't start automatically.
+
+## User guide (wiki)
+
+The **[JobTracker wiki](https://github.com/tjsuk/JobTracker-beta/wiki)** explains everything in more detail:
+
+| Getting started | Using JobTracker | Accounts, data and help |
+|---|---|---|
+| [Installing and starting](https://github.com/tjsuk/JobTracker-beta/wiki/Installing-and-Starting) | [Applications and follow-ups](https://github.com/tjsuk/JobTracker-beta/wiki/Applications-and-Follow-ups) | [Users and security](https://github.com/tjsuk/JobTracker-beta/wiki/Users-and-Security) |
+| [First start](https://github.com/tjsuk/JobTracker-beta/wiki/First-Start) | [CVs and ATS checks](https://github.com/tjsuk/JobTracker-beta/wiki/CVs-and-ATS-Checks) | [Email setup](https://github.com/tjsuk/JobTracker-beta/wiki/Email-Setup) |
+| [Importing jobs](https://github.com/tjsuk/JobTracker-beta/wiki/Importing-Jobs) | [Finding jobs](https://github.com/tjsuk/JobTracker-beta/wiki/Finding-Jobs) | [Your data and backups](https://github.com/tjsuk/JobTracker-beta/wiki/Your-Data-and-Backups) |
+| | [AI assistant](https://github.com/tjsuk/JobTracker-beta/wiki/AI-Assistant) | [Troubleshooting](https://github.com/tjsuk/JobTracker-beta/wiki/Troubleshooting) |
+| | [Display and accessibility](https://github.com/tjsuk/JobTracker-beta/wiki/Display-and-Accessibility) | [FAQ](https://github.com/tjsuk/JobTracker-beta/wiki/FAQ) |
+
+If something isn't working, check **[Troubleshooting](https://github.com/tjsuk/JobTracker-beta/wiki/Troubleshooting)** first.
 
 ## Feedback
 
@@ -171,7 +195,7 @@ Please report problems and ideas, including small ones:
 
 - **On GitHub:** open an **[Issue](https://github.com/tjsuk/JobTracker-beta/issues/new/choose)** and
   choose **Bug report** (you need a free GitHub account), or
-- **On LinkedIn:** message me at <https://www.linkedin.com/in/trevorsmithuk>.
+- **On LinkedIn:** message me at [linkedin.com/in/trevorsmithuk](https://www.linkedin.com/in/trevorsmithuk).
 
 It helps to say what you did, what you expected and what happened, your computer (Windows, macOS
 or Linux), and the version (**Settings → About**). If you saw an error reference, include it.
