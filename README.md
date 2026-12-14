@@ -1,4 +1,4 @@
-# JobTracker v1.0 beta 1
+# JobTracker v1.0 beta 2
 
 **Keep track of your whole job search in one place, on your own computer.**
 
@@ -35,6 +35,7 @@ assistant, accounts, backups and troubleshooting.
 
 - **Applications:** track each job from **Saved** to **Accepted** (or **Rejected**), with a progress
   bar, notes, documents, cover letters, emails and follow-up reminders you can add to your calendar.
+  Marking one as rejected removes its follow-up and lets you record feedback.
 - **Import jobs** from a link, or with the **Send to JobTracker** bookmark straight from LinkedIn,
   Indeed and other job sites.
 - **Chance of an offer:** an estimate for each application, with the reasons behind it.
@@ -58,10 +59,10 @@ Open the **[Releases](https://github.com/tjsuk/JobTracker-beta/releases)** page,
 
 | Your computer | Download | What you need |
 |---|---|---|
-| **Windows** 10 or 11 (64-bit) | `JobTracker-1.0.0-beta.1-win-x64.zip` | Nothing else |
-| **Mac with Apple silicon** (M1 or later) | `JobTracker-1.0.0-beta.1-osx-arm64.tar.gz` | macOS 12 or later |
-| **Mac with Intel** | `JobTracker-1.0.0-beta.1-osx-x64.tar.gz` | macOS 12 or later |
-| **Linux** (64-bit, e.g. Ubuntu 22.04 or later) | `JobTracker-1.0.0-beta.1-linux-x64.tar.gz` | Nothing else |
+| **Windows** 10 or 11 (64-bit) | `JobTracker-1.0.0-beta.2-win-x64.zip` | Nothing else |
+| **Mac with Apple silicon** (M1 or later) | `JobTracker-1.0.0-beta.2-osx-arm64.tar.gz` | macOS 12 or later |
+| **Mac with Intel** | `JobTracker-1.0.0-beta.2-osx-x64.tar.gz` | macOS 12 or later |
+| **Linux** (64-bit, e.g. Ubuntu 22.04 or later) | `JobTracker-1.0.0-beta.2-linux-x64.tar.gz` | Nothing else |
 
 Not sure which Mac you have? Apple menu → **About This Mac**. "Chip: Apple M…" means Apple silicon;
 "Processor: Intel" means Intel.
@@ -74,7 +75,9 @@ page and the licence, not JobTracker.
 
 The downloads include everything JobTracker needs, so there's nothing to install. JobTracker opens
 in your web browser at [http://localhost:5080](http://localhost:5080) (or the next free port, if another program is using
-5080).
+5080). The address in use is shown under **Settings → About** and at the bottom of every page, and
+an administrator can choose another port there
+([Choosing the port](https://github.com/tjsuk/JobTracker-beta/wiki/Installing-and-Starting#choosing-the-port)).
 
 The first time, it asks two things:
 
@@ -87,7 +90,7 @@ The first time, it asks two things:
 
 1. Right-click the downloaded `.zip` → **Extract All…**, and choose a folder you'll keep, for
    example `Documents\JobTracker`.
-2. Open that folder, then the `JobTracker-1.0.0-beta.1-win-x64` folder inside it, and double-click
+2. Open that folder, then the `JobTracker-1.0.0-beta.2-win-x64` folder inside it, and double-click
    **Start JobTracker**.
 3. Windows may say **"Windows protected your PC"**, because this beta isn't signed yet. Click
    **More info** → **Run anyway**. It only asks once.
@@ -104,7 +107,7 @@ The first time, it asks two things:
    It looks like this:
 
    ```bash
-   xattr -dr com.apple.quarantine ~/Documents/JobTracker-1.0.0-beta.1-osx-arm64
+   xattr -dr com.apple.quarantine ~/Documents/JobTracker-1.0.0-beta.2-osx-arm64
    ```
 
    Or: double-click **Start JobTracker.command**, click **Done** at the warning, then go to
@@ -115,12 +118,12 @@ The first time, it asks two things:
 
 ### Linux
 
-It unpacks into a folder called `JobTracker-1.0.0-beta.1-linux-x64`. From the folder you downloaded
+It unpacks into a folder called `JobTracker-1.0.0-beta.2-linux-x64`. From the folder you downloaded
 it to (usually `~/Downloads`):
 
 ```bash
-tar -xzf JobTracker-1.0.0-beta.1-linux-x64.tar.gz -C ~
-~/JobTracker-1.0.0-beta.1-linux-x64/start-jobtracker.sh
+tar -xzf JobTracker-1.0.0-beta.2-linux-x64.tar.gz -C ~
+~/JobTracker-1.0.0-beta.2-linux-x64/start-jobtracker.sh
 ```
 
 Press Ctrl+C in the terminal to stop it.
