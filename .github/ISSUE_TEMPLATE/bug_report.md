@@ -23,7 +23,7 @@ labels: bug, beta
 3.
 
 **Version**
-<!-- Settings → About → Version, for example: v1.0 beta 1 (1.0.0-beta.1) -->
+<!-- Settings → About → Version, for example: v1.0 beta 2.1.1 (1.0.0-beta.2.1.1) -->
 
 **Computer**
 - Operating system: <!-- Windows 11, macOS 15 (Apple silicon or Intel), Ubuntu 24.04 … -->

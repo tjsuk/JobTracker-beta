@@ -1,4 +1,4 @@
-# JobTracker v1.0 beta 1
+# JobTracker v1.0 beta 2.1.1
 
 **Keep track of your whole job search in one place, on your own computer.**
 
@@ -35,6 +35,15 @@ assistant, accounts, backups and troubleshooting.
 
 - **Applications:** track each job from **Saved** to **Accepted** (or **Rejected**), with a progress
   bar, notes, documents, cover letters, emails and follow-up reminders you can add to your calendar.
+  Marking one as rejected removes its follow-up and lets you record feedback.
+- **Interviews:** record each interview, prepare with common questions (or AI-written ones for that
+  job), and add it to your calendar.
+- **Offers:** record each offer's salary, holiday, benefits and reply-by date, and compare them side
+  by side.
+- **Reports:** your response rate, how far applications get, which job sites work best, a weekly
+  goal, and CSV downloads for Excel.
+- **Calendar feed and email inbox (optional):** a private link that keeps your calendar app up to
+  date, and employers' replies logged on the right application automatically.
 - **Import jobs** from a link, or with the **Send to JobTracker** bookmark straight from LinkedIn,
   Indeed and other job sites.
 - **Chance of an offer:** an estimate for each application, with the reasons behind it.
@@ -48,7 +57,8 @@ assistant, accounts, backups and troubleshooting.
   two-step sign-in, an activity log of sign-ins and sign-outs, and an error log for the
   administrator.
 - **Your choice of database:** a simple SQLite file (the default), or SQL Server, PostgreSQL or
-  MySQL. You can move your data between them.
+  MySQL. You can move your data between them, and back it all up as one file that you can import
+  again, adding to what's already there without duplicating anything.
 - **Easy to read:** light and dark mode, plus dyslexia-friendly and low-vision display options.
 
 ## Which download?
@@ -58,10 +68,10 @@ Open the **[Releases](https://github.com/tjsuk/JobTracker-beta/releases)** page,
 
 | Your computer | Download | What you need |
 |---|---|---|
-| **Windows** 10 or 11 (64-bit) | `JobTracker-1.0.0-beta.1-win-x64.zip` | Nothing else |
-| **Mac with Apple silicon** (M1 or later) | `JobTracker-1.0.0-beta.1-osx-arm64.tar.gz` | macOS 12 or later |
-| **Mac with Intel** | `JobTracker-1.0.0-beta.1-osx-x64.tar.gz` | macOS 12 or later |
-| **Linux** (64-bit, e.g. Ubuntu 22.04 or later) | `JobTracker-1.0.0-beta.1-linux-x64.tar.gz` | Nothing else |
+| **Windows** 10 or 11 (64-bit) | `JobTracker-1.0.0-beta.2.1.1-win-x64.zip` | Nothing else |
+| **Mac with Apple silicon** (M1 or later) | `JobTracker-1.0.0-beta.2.1.1-osx-arm64.tar.gz` | macOS 12 or later |
+| **Mac with Intel** | `JobTracker-1.0.0-beta.2.1.1-osx-x64.tar.gz` | macOS 12 or later |
+| **Linux** (64-bit, e.g. Ubuntu 22.04 or later) | `JobTracker-1.0.0-beta.2.1.1-linux-x64.tar.gz` | Nothing else |
 
 Not sure which Mac you have? Apple menu → **About This Mac**. "Chip: Apple M…" means Apple silicon;
 "Processor: Intel" means Intel.
@@ -74,7 +84,9 @@ page and the licence, not JobTracker.
 
 The downloads include everything JobTracker needs, so there's nothing to install. JobTracker opens
 in your web browser at [http://localhost:5080](http://localhost:5080) (or the next free port, if another program is using
-5080).
+5080). The address in use is shown under **Settings → About** and at the bottom of every page, and
+an administrator can choose another port there
+([Choosing the port](https://github.com/tjsuk/JobTracker-beta/wiki/Installing-and-Starting#choosing-the-port)).
 
 The first time, it asks two things:
 
@@ -87,7 +99,7 @@ The first time, it asks two things:
 
 1. Right-click the downloaded `.zip` → **Extract All…**, and choose a folder you'll keep, for
    example `Documents\JobTracker`.
-2. Open that folder, then the `JobTracker-1.0.0-beta.1-win-x64` folder inside it, and double-click
+2. Open that folder, then the `JobTracker-1.0.0-beta.2.1.1-win-x64` folder inside it, and double-click
    **Start JobTracker**.
 3. Windows may say **"Windows protected your PC"**, because this beta isn't signed yet. Click
    **More info** → **Run anyway**. It only asks once.
@@ -104,7 +116,7 @@ The first time, it asks two things:
    It looks like this:
 
    ```bash
-   xattr -dr com.apple.quarantine ~/Documents/JobTracker-1.0.0-beta.1-osx-arm64
+   xattr -dr com.apple.quarantine ~/Documents/JobTracker-1.0.0-beta.2.1.1-osx-arm64
    ```
 
    Or: double-click **Start JobTracker.command**, click **Done** at the warning, then go to
@@ -115,12 +127,12 @@ The first time, it asks two things:
 
 ### Linux
 
-It unpacks into a folder called `JobTracker-1.0.0-beta.1-linux-x64`. From the folder you downloaded
+It unpacks into a folder called `JobTracker-1.0.0-beta.2.1.1-linux-x64`. From the folder you downloaded
 it to (usually `~/Downloads`):
 
 ```bash
-tar -xzf JobTracker-1.0.0-beta.1-linux-x64.tar.gz -C ~
-~/JobTracker-1.0.0-beta.1-linux-x64/start-jobtracker.sh
+tar -xzf JobTracker-1.0.0-beta.2.1.1-linux-x64.tar.gz -C ~
+~/JobTracker-1.0.0-beta.2.1.1-linux-x64/start-jobtracker.sh
 ```
 
 Press Ctrl+C in the terminal to stop it.
@@ -141,6 +153,8 @@ Press Ctrl+C in the terminal to stop it.
 
 ## Updating and removing
 
+- **Back up:** **Settings → Database → ⬇ Download a backup** saves all your job data as one file;
+  **Import a backup** brings it back.
 - **New beta:** stop JobTracker, delete (or keep) the old program folder, unpack the new download
   and start it. Your data is picked up automatically.
 - **Remove:** stop JobTracker and delete its program folder. To remove your data as well, delete the
@@ -182,10 +196,12 @@ The **[JobTracker wiki](https://github.com/tjsuk/JobTracker-beta/wiki)** explain
 | Getting started | Using JobTracker | Accounts, data and help |
 |---|---|---|
 | [Installing and starting](https://github.com/tjsuk/JobTracker-beta/wiki/Installing-and-Starting) | [Applications and follow-ups](https://github.com/tjsuk/JobTracker-beta/wiki/Applications-and-Follow-ups) | [Users and security](https://github.com/tjsuk/JobTracker-beta/wiki/Users-and-Security) |
-| [First start](https://github.com/tjsuk/JobTracker-beta/wiki/First-Start) | [CVs and ATS checks](https://github.com/tjsuk/JobTracker-beta/wiki/CVs-and-ATS-Checks) | [Email setup](https://github.com/tjsuk/JobTracker-beta/wiki/Email-Setup) |
-| [Importing jobs](https://github.com/tjsuk/JobTracker-beta/wiki/Importing-Jobs) | [Finding jobs](https://github.com/tjsuk/JobTracker-beta/wiki/Finding-Jobs) | [Your data and backups](https://github.com/tjsuk/JobTracker-beta/wiki/Your-Data-and-Backups) |
-| | [AI assistant](https://github.com/tjsuk/JobTracker-beta/wiki/AI-Assistant) | [Troubleshooting](https://github.com/tjsuk/JobTracker-beta/wiki/Troubleshooting) |
-| | [Display and accessibility](https://github.com/tjsuk/JobTracker-beta/wiki/Display-and-Accessibility) | [FAQ](https://github.com/tjsuk/JobTracker-beta/wiki/FAQ) |
+| [First start](https://github.com/tjsuk/JobTracker-beta/wiki/First-Start) | [Interviews, offers and reports](https://github.com/tjsuk/JobTracker-beta/wiki/Interviews-Offers-and-Reports) | [Email setup](https://github.com/tjsuk/JobTracker-beta/wiki/Email-Setup) |
+| [Importing jobs](https://github.com/tjsuk/JobTracker-beta/wiki/Importing-Jobs) | [Calendar feed and email inbox](https://github.com/tjsuk/JobTracker-beta/wiki/Calendar-and-Email) | [Your data and backups](https://github.com/tjsuk/JobTracker-beta/wiki/Your-Data-and-Backups) |
+| | [CVs and ATS checks](https://github.com/tjsuk/JobTracker-beta/wiki/CVs-and-ATS-Checks) | [Troubleshooting](https://github.com/tjsuk/JobTracker-beta/wiki/Troubleshooting) |
+| | [Finding jobs](https://github.com/tjsuk/JobTracker-beta/wiki/Finding-Jobs) | [FAQ](https://github.com/tjsuk/JobTracker-beta/wiki/FAQ) |
+| | [AI assistant](https://github.com/tjsuk/JobTracker-beta/wiki/AI-Assistant) | |
+| | [Display and accessibility](https://github.com/tjsuk/JobTracker-beta/wiki/Display-and-Accessibility) | |
 
 If something isn't working, check **[Troubleshooting](https://github.com/tjsuk/JobTracker-beta/wiki/Troubleshooting)** first.
 
